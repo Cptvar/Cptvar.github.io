@@ -1,6 +1,6 @@
 # Platform architecture — public overview
 
-Reviewed 27 November 2026. This is a curated conceptual description of an independent, AI-assisted platform. It is not an inventory of every running process, a live-status report or the private implementation source.
+Reviewed 28 November 2026. This is a curated conceptual description of an independently operated platform. It is not an inventory of every running process, a live-status report or the private implementation source.
 
 ## The shape of the system
 
@@ -44,7 +44,7 @@ The four sports have separate projects and operating boundaries. The diagram des
 | NFL | Live play-by-play and game state; separate pregame quarterback, inactive and joint-opportunity research; bounded live-service recovery |
 | MLB | Shared inning/base/out/score simulation; related batter and pitcher outcomes; isolated pitch-level candidate and explicit model/capital authority |
 
-The public gallery includes a multi-sport desk branded “MLB Research” while displaying NBA inputs. A native baseball-game capture is not part of the current image set.
+Public case summaries explain selected operating decisions. Internal screenshots and source records are retained privately to avoid disclosing model rules or research details.
 
 ## Design choices worth inspecting
 
@@ -62,14 +62,22 @@ This platform has documented defects, incomplete coverage and ongoing research. 
 
 No reliable advantage over closing betting markets, universal calibration, guaranteed uptime or defect-free automation is claimed. The platform operates on one workstation; it is not a high-availability multi-host deployment. Independent platform work and professional enterprise support remain distinct experience.
 
-AI is used heavily for implementation. Jahvar's role includes direction, architecture decisions, operating rules, investigation and verification.
+AI tools assist implementation and their output is reviewed. Jahvar's role includes direction, architecture decisions, operating rules, investigation and verification.
 
 ## Public references
 
 - [Architecture tour](https://cptvar.github.io/#how)
 - [Engineering field guide](https://cptvar.github.io/engineering.html)
-- [Recorded dashboard gallery](https://cptvar.github.io/#see)
+- [Selected investigation evidence](https://cptvar.github.io/#see)
 - [Incident investigations](https://cptvar.github.io/#broke)
 - [Source basis and limitations](https://cptvar.github.io/engineering.html#references)
 
 The descriptions draw on retained NBA model/operations notes, NHL live and recovery notes, NFL live-observer documentation, MLB architecture/release records and November 2026 audit and incident records. Private addresses, credentials, private implementation files and sealed prospective outcomes are excluded from this public overview.
+
+## November 28 integration repair
+
+The activation record documents an evidence-preserving handoff between native inputs and a shared review workflow, plus a query repair that retained the original selection semantics. Regression checks, retained-input replay and a newly issued live forecast supported verification. A provisional input still prevented downstream screening; a complete fresh-input-to-selection pass remained unverified in that record. This is evidence of integration diagnosis and controlled deployment, not predictive improvement.
+
+## Proprietary boundaries
+
+The current public source omits internal captures, formulas, weights, numeric selection thresholds, source contracts, exact schemas and operating commands. It describes responsibilities and verification. Previous public revisions are not erased by updating this branch.

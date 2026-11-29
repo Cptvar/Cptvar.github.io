@@ -36,18 +36,6 @@ const stages = {
   }
 };
 
-const shots = {
-  basketball: { src: 'img_nba.jpg', width: 2100, height: 1400, category: 'NBA / Live observation', title: 'A forecast with its own report card.', copy: 'The live basketball view brings game state, projected outcomes and model disagreement together. The accuracy panel gives the forecast context instead of presenting a number on its own.', alt: 'Recorded NBA live dashboard with game projections and a model accuracy panel' },
-  nbapre: { src: 'img_nbapre.jpg', width: 1700, height: 1073, category: 'NBA / Pregame workflow', title: 'Waiting is a visible operating state.', copy: 'The pregame view shows its cycle state, shared API-credit usage and player-support limits. In this capture, no fresh selections pass the filters; a thin or uncertain input is allowed to remain held.', alt: 'NBA pregame dashboard showing waiting status, API-credit usage and no qualifying research selections' },
-  hockey: { src: 'img_dash.jpg', width: 2100, height: 982, category: 'NHL / Slate operations', title: 'A whole slate, with health in view.', copy: 'The hockey dashboard places multiple games and model estimates together. Feed-health indicators and filters help separate the game information from the condition of the system producing it.', alt: 'NHL slate dashboard with multiple games, model comparisons and source-health indicators' },
-  football: { src: 'img_nfl.jpg', width: 2100, height: 1366, category: 'NFL / Retained research', title: 'Keep the forecast beside its result.', copy: 'The football capture includes a settled paper-research record and forecast diagnostics. A correct individual result does not establish a model advantage; keeping the original record makes broader evaluation possible.', alt: 'NFL dashboard with a settled paper-research record and forecast diagnostics' },
-  desk: { src: 'img_mlb.jpg', width: 1700, height: 1073, category: 'Multi-sport / Research desk', title: 'One review surface, distinct native inputs.', copy: 'This MLB-process research desk is displaying NBA inputs. Recorded selections, quote expiry and verification status sit together. Despite its file name and branding, this image is not a baseball-game dashboard.', alt: 'Multi-sport research desk displaying NBA records, expired quotes and verification status' },
-  periods: { src: 'img_periods.jpg', width: 1700, height: 833, category: 'Game state / Time horizons', title: 'Make the prediction’s time horizon explicit.', copy: 'The period view exposes forecasts at different parts of a game. Separating the period or remaining window from the full-game result helps a reader understand what a number actually refers to.', alt: 'Recorded period-forecast dashboard with distinct game-time prediction horizons' },
-  scenario: { src: 'img_scenario.jpg', width: 1700, height: 1018, category: 'Cross-sport / Scenario research', title: 'Bring research holds and filters into view.', copy: 'The scenario page groups the NBA, NHL and NFL research desks with source and filter status. Its existence demonstrates an organized review surface; it does not establish that scenario research improved predictive performance.', alt: 'Pregame scenario research page with separate NBA, NFL and NHL sections and filter status' },
-  review: { src: 'img_review.jpg', width: 2100, height: 996, category: 'Evaluation / Model comparison', title: 'Compare methods on a declared record.', copy: 'The review table places forecast error, bias, coverage and paired comparisons together. Warm-up and hold states keep a small or incomplete record from looking like a settled conclusion.', alt: 'Prospective model-review table showing error, bias, coverage and comparison states' },
-  blends: { src: 'img_blends.jpg', width: 2100, height: 1130, category: 'Research / Model combinations', title: 'A combination needs its own explanation.', copy: 'The blend lab keeps different combination methods separately named and shows why a method is holding. Combining several models does not remove the need for eligibility checks or a fair comparison.', alt: 'Model blend lab with separately named methods and explanations of research holds' }
-};
-
 const element = id => document.getElementById(id);
 const stageButtons = [...document.querySelectorAll('[data-stage]')];
 const shotButtons = [...document.querySelectorAll('[data-shot]')];
@@ -69,28 +57,7 @@ function selectStage(key) {
   element('stage-checks').replaceChildren(...items);
 }
 
-function selectShot(key) {
-  const shot = shots[key];
-  if (!shot) return;
-  shotButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shot === key)));
-  element('shot-category').textContent = shot.category;
-  element('shot-title').textContent = shot.title;
-  element('shot-copy').textContent = shot.copy;
-  const image = element('shot-image');
-  image.width = shot.width;
-  image.height = shot.height;
-  image.alt = shot.alt;
-  image.src = shot.src;
-  element('shot-full').href = shot.src;
-  element('shot-image-link').href = shot.src;
-  element('shot-image-link').setAttribute('aria-label', 'Open full-size image: ' + shot.category);
-}
-
 stageButtons.forEach(button => button.addEventListener('click', () => selectStage(button.dataset.stage)));
-shotButtons.forEach(button => button.addEventListener('click', () => selectShot(button.dataset.shot)));
-document.querySelectorAll('[data-gallery-link]').forEach(link => {
-  link.addEventListener('click', () => selectShot(link.dataset.galleryLink));
-});
 document.querySelectorAll('[data-print]').forEach(button => {
   button.addEventListener('click', () => window.print());
 });

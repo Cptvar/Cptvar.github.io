@@ -1,44 +1,31 @@
-# Jahvar Edwards — Systems, Evidence & Operations
+# Jahvar Edwards — Integration Support & Platform Operations
 
-[Visit the portfolio](https://cptvar.github.io/) · [Read the engineering field guide](https://cptvar.github.io/engineering.html)
+[Portfolio](https://cptvar.github.io/) · [Engineering guide](https://cptvar.github.io/engineering.html)
 
-This repository contains my public portfolio website, curated architecture notes and recorded dashboard images. It does **not** contain the private NBA, NHL, NFL or MLB platform source code.
+This repository contains the public portfolio website and curated architecture notes. The underlying sports platform, source records and internal captures remain private.
 
-I direct and operate an AI-assisted sports-data platform on a Windows workstation. The portfolio explains the connections between its inputs, sport-specific calculations, retained evidence, dashboards and operating practices. It pairs this independent work with my professional enterprise integration-support experience.
+The portfolio connects enterprise integration-support experience with independent systems ownership. Start with [experience](https://cptvar.github.io/#fit), inspect the [November 28 integration case](https://cptvar.github.io/#case-handoff), or explore the [architecture](https://cptvar.github.io/#how).
 
-## Choose a starting point
+## Implementation
 
-| Interest | Read |
+Buildless HTML, CSS and JavaScript on GitHub Pages. No framework, backend, tracking or live workstation connection. Architecture controls, mobile navigation and print actions operate in the visitor's browser. Core content remains readable without JavaScript.
+
+| File | Purpose |
 | --- | --- |
-| A short, plain-language introduction | [Quick tour](https://cptvar.github.io/#what) |
-| How the pieces connect | [Interactive architecture](https://cptvar.github.io/#how) |
-| Four sport-specific implementations | [Systems overview](https://cptvar.github.io/#sports) |
-| What the dashboards actually show | [Recorded evidence gallery](https://cptvar.github.io/#see) |
-| Troubleshooting and recovery | [Incident cases](https://cptvar.github.io/#broke) |
-| Design detail and terminology | [Engineering field guide](https://cptvar.github.io/engineering.html) |
-| A text architecture reference | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| index.html | Hiring overview, conceptual architecture, investigations and experience |
+| engineering.html | Deeper explanations, glossary, source basis and limits |
+| styles.css | Responsive layout, light/dark themes, focus and print styles |
+| site.js | Architecture selection, mobile menu and print action |
+| ARCHITECTURE.md | Curated public architecture reference |
 
-## Website implementation
+## Evidence and attribution
 
-The site is buildless HTML, CSS and JavaScript hosted on GitHub Pages. It has no framework dependency, analytics, account system or backend. Its interactive architecture tour and image selector operate entirely in the visitor's browser. They do not connect to or control my workstation.
+Reviewed November 28, 2026 against retained operating and professional records. Specific incident measurements retain their original scope. Replay supports reproducibility; it does not prove predictive quality or profitability. The latest integration case states which live verification remained open.
 
-| File | Responsibility |
-| --- | --- |
-| `index.html` | Overview, architecture tour, gallery, incidents and professional context |
-| `engineering.html` | Detailed explanations, source basis and glossary |
-| `styles.css` | Responsive layout, dark/light themes, keyboard focus and print styling |
-| `site.js` | Architecture selection, dashboard selection and print action |
-| `img_*.jpg` | Original recorded dashboard captures |
+I direct architecture, operating decisions, investigation and verification, using AI tools for implementation support. I do not claim unaided authorship of every line.
 
-Open `index.html` directly or serve the folder with a local static HTTP server. No package installation or build step is required. Core descriptions, incidents, image links and the complete engineering guide remain available without JavaScript.
+## Public boundary
 
-## Evidence boundaries
+Internal screenshots were removed from the current source to protect research rules. Model formulas, weights, selection thresholds, private schemas and source contracts are omitted. Earlier public Git revisions may still contain old captures; current-source removal does not purge history.
 
-- I use AI heavily for implementation. My role includes direction, architecture decisions, operating rules, investigation and verification.
-- Recorded dashboard images are not live telemetry. The image named `img_mlb.jpg` shows the multi-sport research desk with NBA inputs, rather than a baseball game.
-- Replay supports reproducibility; it does not establish predictive calibration or profitability.
-- Models have not demonstrated a reliable advantage over closing betting markets. No sealed prospective outcomes are published here.
-- Detailed descriptions were reviewed against retained project records on 27 November 2026. Specific historical measurements retain their original scope.
-- Search-engine indexing remains disabled through page metadata. The website and repository are public to anyone with access to their URLs; `noindex` is not access control.
-
-The [guide's source-basis section](https://cptvar.github.io/engineering.html#references) explains which kinds of records informed the public descriptions.
+Search indexing remains disabled through noindex metadata. This is a public site and repository; noindex is not access control.
