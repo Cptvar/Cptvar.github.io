@@ -209,9 +209,16 @@
 
 <section id="broke"><div class="wrap">
   <span class="eyebrow">07 / Incident investigations</span><h2>The most useful evidence is what went wrong.</h2>
-  <p class="intro">Five cases show how I move from a symptom to a cause, a controlled change and
+  <p class="intro">Six cases show how I move from a symptom to a cause, a controlled change and
   verification. Open any case to follow the investigation.</p>
-  <details id="case-handoff" open><summary><span class="case-summary"><strong>One system had the data. The next could not use it.</strong><span>November 28, 2026 · integration diagnosis · controlled deployment</span></span></summary><div class="case-body">
+  <details id="case-load" open><summary><span class="case-summary"><strong>No games were running. The disk was at 100%.</strong><span>December 5, 2026 &middot; read-only diagnosis &middot; resource contention</span></span></summary><div class="case-body">
+    <dl><dt>Observed</dt><dd>Overnight, with no games on for any sport, the system drive was 100% busy with a queue of about seven, serving roughly 5,100 small reads a second while writes stayed near 1.5 MB/s. A downstream grading pass kept ending in a held state instead of producing results.</dd>
+      <dt>Investigated</dt><dd>I measured before touching anything: per-process read rates and per-stage timings, on a running platform, with nothing stopped, restarted or edited. Three databases were larger than the memory available to cache them, so repeated loop queries had to reach the disk. I checked the query plans and every one already used an index. The load came from repetition on fixed timers, not from a missing index.</dd>
+      <dt>Decided</dt><dd>I ranked the fixes by load removed against risk and wrote the guardrails into the handoff: never slow the one-second price watch, never alter a gate or a sealed outcome, and keep model-affecting edits inside the planned change window. The largest single win was to render and grade only when an input had actually changed, and to back off after a failure rather than repeat a 44-second pass that could not succeed.</dd>
+      <dt>State and limit</dt><dd>This record is a diagnosis, not a deployment. The grading change was implemented separately and installed on December 8, 2026. Reduced disk load is an operating improvement; I do not describe it as improved predictive performance.</dd></dl>
+    <p class="case-lesson"><strong>Operating lesson:</strong> measure first. The cheapest fix here was removing work that could not change the answer, not adding an index.</p>
+  </div></details>
+  <details id="case-handoff"><summary><span class="case-summary"><strong>One system had the data. The next could not use it.</strong><span>November 28, 2026 · integration diagnosis · controlled deployment</span></span></summary><div class="case-body">
     <dl><dt>Problem</dt><dd>A native data workflow and a shared review surface were not handing off the same validated information. Separately, an inefficient history query interrupted a calculation.</dd>
     <dt>My decisions</dt><dd>I traced the source-to-consumer boundary and directed a separate evidence-preserving bridge. The repair kept source identity, original timing and eligibility checks intact. I also required the revised query to preserve the original selection and ordering behavior.</dd>
     <dt>Verification</dt><dd>The November 28 operating record documents regression checks, a replay of retained inputs, a controlled installation and a successful newly issued forecast. That forecast passed exact replay across its recorded components.</dd>
@@ -237,7 +244,7 @@
     <dl><dt>Observed</dt><dd>A component’s evaluation history was empty across the games it had been scheduled for.</dd><dt>Investigated</dt><dd>Stages used scheduled game start rather than actual start. Their eligibility windows could close before the required inputs arrived.</dd><dt>Changed</dt><dd>I corrected the timing reference and added a check for zero output during a period when work should have occurred.</dd><dt>Verified</dt><dd>The audit treated eligible work and actual output as separate questions, rather than relying on the absence of exceptions.</dd></dl>
     <p class="case-lesson"><strong>Operating lesson:</strong> “nothing failed” and “the work happened” are different claims.</p>
   </div></details>
-  <p class="small">Incident figures are documented in November 2026 operating notes. They are specific
+  <p class="small">Incident figures are documented in November and December 2026 operating notes. They are specific
   case measurements, not current platform-wide performance benchmarks.</p>
 </div></section>
 
@@ -268,6 +275,6 @@
 
 <section id="contact" class="contact"><div class="wrap split"><div><span class="eyebrow">Continue the conversation</span><h2>Pick a problem. I’ll walk you through it.</h2><p>Customer escalation, missing output, model traceability or safe recovery—choose a starting point and we can discuss the decisions behind the work.</p></div><div><div class="actions"><a class="button primary" href="mailto:jahvaredwards@gmail.com">Email Jahvar ↗</a><a class="button" href="https://www.linkedin.com/in/jahvar-edwards/">Connect on LinkedIn ↗</a></div><p class="hero-note">New Jersey, US · Enterprise integration support · Independent platform operations</p></div></div></section>
 </main>
-<footer><div class="wrap"><p>Jahvar Edwards · Portfolio updated 28 November 2026.<br>Curated investigation records; no live machine connection.</p><a href="engineering.html#references">Source basis &amp; evidence limits →</a></div></footer>
+<footer><div class="wrap"><p>Jahvar Edwards · Portfolio updated 8 December 2026.<br>Curated investigation records; no live machine connection.</p><a href="engineering.html#references">Source basis &amp; evidence limits →</a></div></footer>
 </body>
 </html>
